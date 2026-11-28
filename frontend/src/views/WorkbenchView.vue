@@ -6,7 +6,7 @@
         <p class="page-desc">{{ meta.desc }}</p>
       </div>
       <div class="page-actions">
-        <button class="btn primary" data-testid="open-create" type="button" @click="openCreate">
+        <button v-if="!isAttribution" class="btn primary" data-testid="open-create" type="button" @click="openCreate">
           登记{{ meta.entity }}
         </button>
         <button class="btn" data-testid="export" type="button" @click="exportRows">
@@ -95,6 +95,9 @@
       <span v-if="crossRefInfo" class="cross-ref-info">{{ crossRefInfo }}</span>
     </footer>
 
+    <!-- 批量认领署名流程面板 -->
+    <AttributionPanel v-if="isAttribution" @changed="reload" />
+
     <!-- 跨模块传承链面板 -->
     <aside v-if="showHeritagePanel" class="heritage-panel" data-testid="heritage-panel">
       <div class="panel-head">
@@ -132,9 +135,11 @@ import {
 } from '@/api/backend-service'
 import { fetchJson } from '@/api/client'
 import type { EntryRow } from '@/data/types'
+import AttributionPanel from '@/views/AttributionPanel.vue'
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)
+const isAttribution = meta.key === 'attribution_claim'
 const rows = ref<EntryRow[]>([])
 const total = ref(0)
 const errorMessage = ref('')

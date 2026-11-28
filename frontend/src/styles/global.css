@@ -94,3 +94,17 @@ body { margin: 0; background: #f6f8fb; color: #1f2937; }
 .btn.accent { background: #7c3aed; border-color: #7c3aed; color: #fff; }
 .status-legend { display: flex; gap: 16px; margin: 0 0 8px; font-size: 12px; color: var(--muted); }
 .legend-item { display: inline-block; }
+/* 批量认领署名流程面板 */
+.attribution-panel { margin-top: 16px; border: 1px solid var(--brand); border-radius: 8px; background: #f0f5ff; padding: 16px; }
+.attribution-panel .data-table { margin-top: 12px; }
+.batch-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.batch-picker span { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.batch-picker select, .create-field select, .create-field textarea { border: 1px solid var(--border); border-radius: 6px; padding: 8px; font-size: 13px; min-width: 260px; background: #fff; }
+.create-field textarea { width: 100%; box-sizing: border-box; font-family: inherit; }
+.create-field select { width: 100%; box-sizing: border-box; min-width: 0; }
+.flow-message { font-size: 13px; color: #1e40af; margin: 10px 0 0; }
+.reconcile-box { margin-top: 14px; background: #fff; border: 1px dashed var(--brand); border-radius: 8px; padding: 12px; }
+.reconcile-box h4 { margin: 0 0 6px; font-size: 14px; color: var(--brand); }
+.cert-line { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+tr[data-status="争议中"] td { background: #fff7ed; }
+tr[data-status="已认领"] td { background: #f0fdf4; }

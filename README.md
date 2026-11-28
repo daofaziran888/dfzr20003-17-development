@@ -60,6 +60,7 @@ npm run dev
 | 培训方案 | `training_plan` | 培训计划 | 课程名称、授课师傅、培训周期 |
 | 作品创作 | `creation_work` | 作品 | 作品名称、所用技艺、创作周期 |
 | 作品认证 | `authentication` | 认证 | 认证类型、评审专家、认证日期 |
+| 批量认领署名 | `attribution_claim` | 认领批次 | 批次号、交接工作室、拟署名作品数、已确认件数、争议件数 |
 | 展览策划 | `exhibition` | 展览活动 | 展览主题、展出地点、展期起止 |
 | 资助经费 | `grant_fund` | 经费申请 | 申请项目、资助来源、获批金额 |
 | 田野调查 | `field_survey` | 调查记录 | 调查地点、调查日期、访谈对象 |
@@ -76,6 +77,23 @@ npm run dev
   `frontend/src/domain/<模块>.ts`，用于承载真实业务差异并维持36题位容量。
 - 列表接口统一返回 `{ items, total, page, size }`，动作接口统一返回 `{ ok, message }`。
 - 状态流转只允许在 `app/services` 里改，路由层不做业务判断。
+
+## 批量认领署名
+
+工作室交接时按拟署名作品清单批量确认署名，流程接口在 `/api/attribution/...`：
+
+1. `POST /api/attribution/batches` 按拟署名清单创建认领批次；同批重名作品必须
+   按实际登记编号逐件填写，不能按名称替换另一件。
+2. `POST /api/attribution/batches/{批次号}/confirm` 确认批次，署名确认单交传承人档案。
+3. `GET /api/attribution/slips?artisan=姓名` 查看个人档案收到的确认单；
+   `.../items/{登记编号}/respond` 接受或退回本人负责的作品（接受即签发确认回执）；
+   `.../items/{登记编号}/claim` 按登记编号登记认领异议，冲突即入争议。
+4. 确认回执可出具作者证明：`.../certificates/group` 成组出具（争议件列明原因不含入），
+   `.../items/{登记编号}/certificate` 已核实单件独立送展；争议未确认前不能取得
+   可用于正式出具的作者证明。
+5. `POST .../items/{登记编号}/resolve` 争议裁定；`POST .../resend` 重发原批次，
+   已确认作品保留原认领人和原签名时间，未签争议原样保留；
+   `GET .../reconcile` 逐件对账。
 
 领域：应用开发
 子方向：web前端

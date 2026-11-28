@@ -113,6 +113,17 @@ export const MODULES: ModuleMeta[] = [
     metrics: ["认证总数", "待确认认证", "已确认认证"],
   },
   {
+    key: "attribution_claim",
+    name: "批量认领署名",
+    entity: "认领批次",
+    desc: "工作室交接时按拟署名作品清单批量确认署名：确认单交传承人档案认领，回执出具作者证明，重名作品按登记编号区分，争议未决不出证。",
+    fields: ["批次号", "交接工作室", "拟署名作品数", "已确认件数", "争议件数", "登记编号", "负责人", "备注说明"],
+    statuses: ["草稿", "待认领", "认领中", "已完成"],
+    actions: [],
+    actionTargets: {},
+    metrics: ["认领批次总数", "认领中批次", "已完成批次"],
+  },
+  {
     key: "exhibition",
     name: "展览策划",
     entity: "展览活动",

@@ -20,6 +20,7 @@ from app.services.publication import PublicationService
 from app.services.ip_right import IpRightService
 from app.services.evaluation import EvaluationService
 from app.services.emer_rescue import EmerRescueService
+from app.services.attribution import AttributionClaimService
 
 SERVICES: dict[str, BaseModuleService] = {
     "craft_category": CraftCategoryService(),
@@ -40,6 +41,7 @@ SERVICES: dict[str, BaseModuleService] = {
     "ip_right": IpRightService(),
     "evaluation": EvaluationService(),
     "emer_rescue": EmerRescueService(),
+    "attribution_claim": AttributionClaimService(),
 }
 
 
